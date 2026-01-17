@@ -63,17 +63,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div id="ch-${subIdx}-${chIdx}" class="collapse"
                         data-bs-parent="#${accordionId}">
                         <div class="p-2 border-start ms-3">
-                            <a href="https://drive.google.com/file/d/1QaPoATjK9bO6eYJKROTn85voOVy4xnJc/view"
+                            <a href="https://drive.google.com/file/d/1b5d_cy-tzRDJ3wbdyKpfQpB3PUvRkvHp/view?usp=drive_link"
                                target="_blank"
                                class="option-link">
                                <i class="bi bi-input-cursor-text me-2"></i>Textbox
                             </a>
 
-                            <a href="#" class="option-link">
+                            <a href="https://drive.google.com/file/d/1QaPoATjK9bO6eYJKROTn85voOVy4xnJc/view" class="option-link">
                                <i class="bi bi-file-earmark-text me-2"></i>Notes
                             </a>
 
-                            <a href="${sub.fixedUrl}" target="_blank" class="option-link">
+                            <a href=" https://satyamkumar052.github.io/game/" target="_blank" class="option-link">
                                <i class="bi bi-controller me-2"></i>Quiz
                             </a>
                         </div>
@@ -152,3 +152,65 @@ async function loadLeaderboard(subject = "") {
         leaderboardList.innerHTML = `<div class="text-danger text-center py-4">Failed to load leaderboard</div>`;
     }
 }
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    loadLeaderboard();
+
+    const filter = document.getElementById("leaderboardFilter");
+    filter.addEventListener("change", () => {
+        loadLeaderboard(filter.value);
+    });
+});
+
+async function loadLeaderboard(subject = "") {
+    const leaderboardList = document.getElementById("leaderboardList");
+
+    leaderboardList.innerHTML = `
+        <div class="text-center text-muted py-3">
+            Loading leaderboard...
+        </div>
+    `;
+
+    try {
+        const url = subject
+            ? `http://localhost:8080/leaderboard?subject=${encodeURIComponent(subject)}`
+            : `http://localhost:8080/leaderboard`;
+
+        const res = await fetch(url);
+        const data = await res.json();
+
+        leaderboardList.innerHTML = "";
+
+        if (!data.leaderboard || data.leaderboard.length === 0) {
+            leaderboardList.innerHTML = `
+                <div class="text-center text-muted py-3">
+                    No leaderboard data
+                </div>
+            `;
+            return;
+        }
+
+        data.leaderboard.forEach((user, index) => {
+            leaderboardList.innerHTML += `
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>#${index + 1}</strong> ${user.username}
+                    </div>
+                    <span class="badge bg-orange-brand rounded-pill">
+                        ${user.score}
+                    </span>
+                </div>
+            `;
+        });
+
+    } catch (err) {
+        console.error(err);
+        leaderboardList.innerHTML = `
+            <div class="text-center text-danger py-3">
+                Failed to load leaderboard
+            </div>
+        `;
+    }
+}
+
