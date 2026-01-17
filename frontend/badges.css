@@ -1,0 +1,30 @@
+.badge-image {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(240,240,240,1) 100%);
+    border-radius: 50%; /* Creates a nice circular backdrop for the badge */
+    padding: 10px;
+}
+
+.badge-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain; /* Prevents the badge from stretching */
+    drop-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Specific styling for locked images */
+.locked .badge-image img {
+    filter: grayscale(1) brightness(0.7);
+    opacity: 0.5;
+}
+
+/* The glow effect for unlocked badges */
+.unlocked .badge-image {
+    box-shadow: 0 0 20px rgba(241, 196, 15, 0.3);
+    border: 2px solid #f1c40f;
+}

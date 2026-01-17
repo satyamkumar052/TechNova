@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support – TechNova</title>
+
+    <!-- BOOTSTRAP -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- BASE PAGE CSS -->
+    <link rel="stylesheet" href="More.css">
+
+    <style>
+        
+         :root {
+            --primary-navy: #2c3e50;
+            --achieved-gold: #f1c40f;
+            --unachieved-border: #dcd7c9;
+            --cream-bg: radial-gradient(circle at center, #ffffff 0%, #fffbf0 40%, #fdf2e9 100%);
+            --brand-orange: #FF5A26;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--cream-bg);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* --- NAVBAR STYLES --- */
+        .navbar {
+            background-color: #F7F7F5 !important;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* --- DASHBOARD STYLES --- */
+        .badge-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        header h1 {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            border-radius: 30px;
+            padding: 40px 25px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            border: none;
+        }
+
+        .badge-wrapper {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .badge-wrapper img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .status-label {
+            padding: 8px 25px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 1px solid transparent;
+        }
+
+        /* STATE: UN-ACHIEVED */
+        .status-unachieved {
+            background: rgba(255, 255, 255, 0.4);
+            border: 2px dashed var(--unachieved-border) !important;
+            opacity: 0.7;
+        }
+
+        .status-unachieved img {
+            filter: grayscale(1) opacity(0.3);
+        }
+
+        .status-unachieved .status-label {
+            background-color: #f5f5f5;
+            color: #bdc3c7;
+            border-color: #bdc3c7;
+        }
+
+    </style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-light py-3" style="background:#F7F7F5;">
+    <div class="container-fluid px-md-5">
+        <a class="navbar-brand fw-semibold fs-4" href="index.html" style="text-transform: none;">
+            <span style="color:#FF5A26;">Tech</span>Nova
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link fw-semibold text-secondary px-3" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold text-secondary px-3" href="About.html">About Us</a></li>
+
+                <li class="nav-item dropdown d-none" id="class-nav-item">
+                    <a class="nav-link fw-semibold text-secondary dropdown-toggle px-3" href="#" id="classDropdown" role="button" data-bs-toggle="dropdown">
+                        Class
+                    </a>
+                    <ul class="dropdown-menu shadow border-0 rounded-4">
+                        <li><a class="dropdown-item" href="dashboard.html">9th Standard</a></li>
+                        <li><a class="dropdown-item" href="dashboard.html">10th Standard</a></li>
+                        <li><a class="dropdown-item" href="dashboard.html">11th Standard</a></li>
+                        <li><a class="dropdown-item" href="dashboard.html">12th Standard</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item"><a class="nav-link fw-semibold text-secondary px-3" href="More.html">More</a></li>
+                <li class="nav-item">
+                    <a class="nav-link fw-semibold text-secondary px-3" href="badges.html">Achievement</a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-3">
+                <div id="auth-guest-zone">
+                    <button class="btn px-4 py-2 rounded-pill fw-bold" style="background-color: #FF5A26; color: white;" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        Login
+                    </button>
+                </div>
+
+                <div id="auth-user-zone" class="d-none">
+                    <div class="dropdown">
+                        <button class="btn border-0 d-flex align-items-center gap-2 dropdown-toggle" type="button" id="profileMenu" data-bs-toggle="dropdown">
+                            <img id="user-avatar" src="" class="rounded-circle" width="35" height="35" alt="Profile">
+                            <span id="display-name" class="fw-bold text-secondary"></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end rounded-4 border-0 shadow">
+                            <li><button class="dropdown-item py-2 text-danger fw-bold" onclick="logoutUser()">Logout</button></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= BASE SUPPORT PAGE ================= -->
+<div class="full-page-container">
+
+    <div class="split-wrapper">
+
+        <!-- FAQ -->
+        <section class="mega-division faq-div" onclick="activateDiv(this)">
+            <div class="inner-content">
+                <h2 class="div-title"><i class="fas fa-question-circle"></i> FAQ</h2>
+
+                <div class="accordion">
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>How do I access my purchased courses?</span>
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="accordion-body">
+                            <p>Login → Dashboard → My Learning.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Are certificates recognized?</span>
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="accordion-body">
+                            <p>Yes, verified by industry partners.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Offline access available?</span>
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="accordion-body">
+                            <p>Streaming only. Mobile app coming.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Refund policy?</span>
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="accordion-body">
+                            <p>7-day refund if under 10% completion.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="mega-division contact-div" onclick="activateDiv(this)">
+            <div class="inner-content">
+                <h2 class="div-title"><i class="fas fa-paper-plane"></i> Get in Touch</h2>
+
+                <form class="dynamic-form">
+                    <div class="form-row">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <input type="text" placeholder="Subject">
+                    <textarea rows="4" placeholder="Message"></textarea>
+                    <button class="submit-btn" type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="mega-footer" onclick="activateDiv(this)">
+        <div class="footer-inner">
+            <p class="footer-label">Join our Community</p>
+            <div class="icon-group">
+                <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</div>
+
+<!-- ================= JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="script.js"></script>
+
+<script>
+document.querySelectorAll('.accordion-header').forEach(header=>{
+    header.addEventListener('click',()=>{
+        const item = header.parentElement;
+        document.querySelectorAll('.accordion-item')
+            .forEach(i => i !== item && i.classList.remove('active'));
+        item.classList.toggle('active');
+    });
+});
+</script>
+
+</body>
+</html>

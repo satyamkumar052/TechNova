@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievement Dashboard | All Faded State</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-navy: #2c3e50;
+            --achieved-gold: #f1c40f;
+            --unachieved-border: #dcd7c9;
+            --cream-bg: radial-gradient(circle at center, #ffffff 0%, #fffbf0 40%, #fdf2e9 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: var(--cream-bg);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--primary-navy);
+            font-weight: 700;
+        }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* CARD COMPONENT */
+        .card {
+            border-radius: 30px;
+            padding: 40px 25px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .badge-wrapper {
+            width: 150px;
+            height: 150px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .badge-wrapper img {
+            max-width: 100%;
+            height: auto;
+            transition: all 0.5s ease;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--primary-navy);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            color: #7f8c8d;
+        }
+
+        .status-label {
+            padding: 8px 25px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid transparent;
+        }
+
+        /* --- STATE: ACHIEVED --- */
+        .status-achieved {
+            background: #ffffff;
+            border: 3px solid var(--achieved-gold);
+            box-shadow: 0 15px 35px rgba(241, 196, 15, 0.2);
+            opacity: 1;
+        }
+
+        .status-achieved:hover {
+            transform: translateY(-10px);
+        }
+
+        .status-achieved .status-label {
+            background-color: #fff9e6;
+            color: #d4ac0d;
+            border-color: var(--achieved-gold);
+        }
+
+        /* --- STATE: UN-ACHIEVED (FADED) --- */
+        .status-unachieved {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px dashed var(--unachieved-border);
+            opacity: 0.6; /* Higher transparency for "faded" look */
+        }
+
+        .status-unachieved img {
+            filter: grayscale(1) opacity(0.2); /* Gray and very light */
+        }
+
+        .status-unachieved .status-label {
+            background-color: #f5f5f5;
+            color: #bdc3c7;
+            border-color: #bdc3c7;
+        }
+
+        .status-unachieved h3, .status-unachieved p {
+            color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>My Achievements</h1>
+        </header>
+
+        <main class="badge-grid">
+            
+            <div class="card status-unachieved">
+                <div class="badge-wrapper">
+                    <img src="KC.png" alt="Knowledge Champion">
+                </div>
+                <h3>Knowledge Champion</h3>
+                <p>Earned by achieving a perfect score on any module quiz.</p>
+                <div class="status-label">Unachieved</div>
+            </div>
+
+            <div class="card status-unachieved">
+                <div class="badge-wrapper">
+                    <img src="Rising.png" alt="Rising Scholar">
+                </div>
+                <h3>The Rising Scholar</h3>
+                <p>Awarded for completing your first week of consistent study.</p>
+                <div class="status-label">Unachieved</div>
+            </div>
+
+            <div class="card status-unachieved">
+                <div class="badge-wrapper">
+                    <img src="Gold.jpg" alt="Gold Standard">
+                </div>
+                <h3>Gold Standard</h3>
+                <p>Unlocked after spending 20+ hours on the platform.</p>
+                <div class="status-label">Unachieved</div>
+            </div>
+
+            <div class="card status-unachieved">
+                <div class="badge-wrapper">
+                    <img src="Master.png" alt="Master of Theory">
+                </div>
+                <h3>Master of Theory</h3>
+                <p>Successfully completed all theoretical reading assignments.</p>
+                <div class="status-label">Unachieved</div>
+            </div>
+
+            <div class="card status-unachieved">
+                <div class="badge-wrapper">
+                    <img src="TB.png" alt="The Trailblazer">
+                </div>
+                <h3>The Trailblazer</h3>
+                <p>Awarded for submitting a high-quality capstone project.</p>
+                <div class="status-label">Unachieved</div>
+            </div>
+
+            <div class="card status-unachieved">
+                <div class="badge-wrapper">
+                    <img src="AE.png" alt="Academic Excellence">
+                </div>
+                <h3>Academic Excellence</h3>
+                <p>Final honors for completing the entire course curriculum.</p>
+                <div class="status-label">Unachieved</div>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
