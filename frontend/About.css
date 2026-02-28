@@ -84,6 +84,14 @@ body { background-color: var(--faded-bg); color: var(--text-black); line-height:
     border-radius: 15px; 
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
 }
+
+.member {
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.member:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
 .avatar-circle { 
     width: 80px; height: 80px; background: var(--cream-header); 
     border-radius: 50%; margin: 0 auto 15px; display: flex; 
